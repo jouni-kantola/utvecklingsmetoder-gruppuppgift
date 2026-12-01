@@ -113,7 +113,10 @@ GitHub Pages visar bara statiska sidor: HTML, CSS och JavaScript. Sidan kan änd
 5. **Granska:** någon som inte skrev koden läser ändringen och kontrollerar storyns acceptance criteria. Godkänn med *Approve*, eller be om ändringar med en kommentar.
 6. **Merga** när pull requesten är godkänd och pipelinen är grön, och flytta kortet till *Klar*.
 
-I [pull request #16](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pull/16) kom testet först, så pipelinen var röd och stoppade mergen tills ändringen fungerade.
+Två exempel på en check som är röd tills ändringen fungerar:
+
+- I [pull request #19](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pull/19) kom testerna först. Pipelinen var röd och stoppade mergen tills formuläret och listan fanns.
+- I [pull request #16](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pull/16) var pipelinen röd en gång till, fast koden såg rätt ut: testerna städade inte efter sig. Pipelinen hittade ett fel som ingen hade sett.
 
 Håll pull requests **små**. Hellre två som blir klara i dag än en stor som blir klar på fredag och är svår att granska.
 
