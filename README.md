@@ -4,7 +4,7 @@ Det här repot hjälper er att sätta upp gruppens repo för gruppuppgiften: tav
 
 > **Det som krävs står i gruppuppgiften.** Det här är tips på hur ni kan göra, inte fler krav. Exemplen längre ner använder ett påhittat case, verktygsförrådet i en bostadsrättsförening, så att ni ser formen utan att få svaren på Hårresande AB.
 
-**Repot är självt ett exempel.** Det innehåller en minimal app som bara visar *Hej världen!*. Poängen är flödet runt appen, inte koden. Titta på [sidan på GitHub Pages](https://jouni-kantola.github.io/utvecklingsmetoder-gruppuppgift/), [tavlan](https://github.com/users/jouni-kantola/projects/1) och [Wikin](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/wiki). [Issues](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/issues?q=is%3Aissue) och [pull requests](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pulls?q=is%3Apr) visar flödet från story till merge.
+**Repot är självt ett exempel.** Det innehåller en minimal app där man skriver in en medlems namn och ser det i en lista. Poängen är flödet runt appen, inte koden. Titta på [sidan på GitHub Pages](https://jouni-kantola.github.io/utvecklingsmetoder-gruppuppgift/), [tavlan](https://github.com/users/jouni-kantola/projects/1) och [Wikin](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/wiki). [Issues](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/issues?q=is%3Aissue) och [pull requests](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pulls?q=is%3Apr) visar flödet från story till merge.
 
 ## Innehåll
 
@@ -102,7 +102,7 @@ Vill ni att Britt-Marie ska kunna klicka runt i systemet kan ni publicera det me
 
 Det här repot gör det med [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Varje gång något mergas till `main` bygger flödet appen och publicerar den, så sidan visar alltid det som finns på `main`. Det är Continuous Deployment i liten skala. Välj *GitHub Actions* som källa under *Settings → Pages*.
 
-GitHub Pages visar bara statiska sidor: HTML, CSS och JavaScript. En server eller databas behöver ett annat ställe.
+GitHub Pages visar bara statiska sidor: HTML, CSS och JavaScript. Sidan kan ändå vara interaktiv, eftersom JavaScript körs i webbläsaren. Listan med medlemmar i det här repot fungerar så, men den är tom igen när sidan laddas om. För att spara något behövs en server eller databas, och den behöver ett annat ställe.
 
 ## 6. Från story till merge
 
