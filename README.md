@@ -4,6 +4,8 @@ Det här repot hjälper er att sätta upp gruppens repo för gruppuppgiften: tav
 
 > **Det som krävs står i gruppuppgiften.** Det här är tips på hur ni kan göra, inte fler krav. Exemplen längre ner använder ett påhittat case, verktygsförrådet i en bostadsrättsförening, så att ni ser formen utan att få svaren på Hårresande AB.
 
+**Repot är självt ett exempel.** Det innehåller en minimal app som bara visar *Hej världen!*. Poängen är flödet runt appen, inte koden. Titta på [sidan på GitHub Pages](https://jouni-kantola.github.io/utvecklingsmetoder-gruppuppgift/), [tavlan](https://github.com/users/jouni-kantola/projects/1) och [Wikin](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/wiki). [Issues](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/issues?q=is%3Aissue) och [pull requests](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pulls?q=is%3Apr) visar flödet från story till merge.
+
 ## Innehåll
 
 1. [Skapa repot](#1-skapa-repot)
@@ -37,7 +39,7 @@ Skapa ett projekt under fliken *Projects*, koppla det till repot och gör det pu
 | Granskas | en pull request är öppen och pipelinen är grön |
 | Klar | storyn uppfyller er Definition of Done |
 
-**Kanban: WIP limits.** Sätt en gräns per kolumn med *Set limit* i kolumnens meny, åtminstone på *Pågår*. GitHub varnar när gränsen passeras men stoppar inte, så det är gruppens regler för flödet som gör att gränsen hålls. Skriv reglerna i projektkortet.
+**Kanban: WIP limits.** Sätt en gräns per kolumn med *Set column limit* i kolumnens meny, åtminstone på *Pågår*. GitHub varnar när gränsen passeras men stoppar inte, så det är gruppens regler för flödet som gör att gränsen hålls. Skriv reglerna i projektkortet.
 
 **Scrum: sprintar.** Lägg till ett fält av typen *Iteration* med två iterationer, en per sprint, med avstämningen som gräns. Gör en vy som filtrerar på den pågående sprinten, så att sprintens backlog syns för sig.
 
@@ -61,9 +63,11 @@ Under *Settings → Branches* lägger ni till en regel för `main`:
 
 Det är er Definition of Done i verktygsform: *mergad via pull request och pipelinen är grön* blir något GitHub kontrollerar åt er.
 
+I ett repo med bara en medlem kan ägaren inte godkänna sin egen pull request. Ägaren är admin och kan merga ändå. I gruppens repo gäller regeln alla, eftersom någon annan i gruppen kan godkänna.
+
 ## 5. En pipeline med GitHub Actions
 
-Ett flöde är en YAML-fil i `.github/workflows/`. Under fliken *Actions* föreslår GitHub färdiga flöden för det språk ni använder, så börja gärna där. Ett minimalt exempel för ett Node-projekt, `.github/workflows/ci.yml`:
+Ett flöde är en YAML-fil i `.github/workflows/`. Under fliken *Actions* föreslår GitHub färdiga flöden för det språk ni använder, så börja gärna där. Det här repots flöde, [`.github/workflows/ci.yml`](.github/workflows/ci.yml), passar ett Node-projekt:
 
 ```yaml
 name: CI
@@ -77,18 +81,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
+          cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run build
 ```
 
 - Flödet körs vid varje pull request och när något mergas till `main`.
+- Jobbet heter `build`. Det är det namnet ni väljer i regeln för `main`.
 - Börja enkelt: att projektet bygger räcker långt. Lägg till tester när ni har något att testa.
 - Lägg in flödet tidigt, gärna som första pull request, så att resten av projektet byggs på en grön pipeline.
-- Vill ni att Britt-Marie ska kunna klicka runt i systemet kan ni publicera det med GitHub Pages. Det krävs inte.
+
+### GitHub Pages
+
+Vill ni att Britt-Marie ska kunna klicka runt i systemet kan ni publicera det med GitHub Pages. Det krävs inte.
+
+Det här repot gör det med [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Varje gång något mergas till `main` bygger flödet appen och publicerar den, så sidan visar alltid det som finns på `main`. Det är Continuous Deployment i liten skala. Välj *GitHub Actions* som källa under *Settings → Pages*.
+
+GitHub Pages visar bara statiska sidor: HTML, CSS och JavaScript. En server eller databas behöver ett annat ställe.
 
 ## 6. Från story till merge
 
@@ -98,6 +112,8 @@ jobs:
 4. **Öppna en pull request** och skriv `Closes #12` i beskrivningen. Då stängs issuet automatiskt när pull requesten mergas.
 5. **Granska:** någon som inte skrev koden läser ändringen och kontrollerar storyns acceptance criteria. Godkänn med *Approve*, eller be om ändringar med en kommentar.
 6. **Merga** när pull requesten är godkänd och pipelinen är grön, och flytta kortet till *Klar*.
+
+I [pull request #16](https://github.com/jouni-kantola/utvecklingsmetoder-gruppuppgift/pull/16) kom testet först, så pipelinen var röd och stoppade mergen tills ändringen fungerade.
 
 Håll pull requests **små**. Hellre två som blir klara i dag än en stor som blir klar på fredag och är svår att granska.
 
@@ -192,7 +208,7 @@ En uppdelning efter teknik ("bygg databasen", "bygg formuläret") ger delar som 
 
 ### Metodval
 
-> **Kanban**, eftersom kraven är osäkra och vi vill kunna ta in Gunnels ändringar direkt, och eftersom vi mobbprogrammerar och ändå arbetar med en story i taget. Kostnaden är att vi inte har sprintmål och fasta möten som håller ihop arbetet, så vi bestämmer tider för att ordna om backloggen och för retron.
+> **Kanban**, eftersom Gunnel vill kunna flytta upp något i backloggen när som helst och vi vill ta in det direkt, utan att vänta på en sprintgräns, och eftersom vi mobbprogrammerar och ändå arbetar med en story i taget. Kostnaden är att vi inte har sprintmål och fasta möten som håller ihop arbetet, så vi bestämmer tider för att ordna om backloggen och för retron.
 
 Scrum hade varit lika rimligt att motivera: sprintmålet ger gruppen en gemensam riktning, och de fasta mötena gör att review och retro blir av. Kostnaden där är att en ändring mitt i en sprint oftast får vänta till nästa sprint planning. Motivera ert val utifrån ert projekts förutsättningar.
 
@@ -243,4 +259,4 @@ GitHubs egen dokumentation, på engelska:
 - [Kom igång med GitHub Actions](https://docs.github.com/en/actions/get-started/quickstart)
 - [Koppla en pull request till ett issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) och [granska pull requests](https://docs.github.com/en/pull-requests/reference/pull-request-reviews)
 - [Commits med flera författare](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors)
-- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+- [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) och [att publicera med ett eget flöde](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
