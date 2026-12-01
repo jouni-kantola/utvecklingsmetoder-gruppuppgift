@@ -6,3 +6,8 @@ test('visar hälsningen som rubrik', () => {
   render(<App />)
   expect(screen.getByRole('heading', { name: 'Hej världen!' })).toBeDefined()
 })
+
+test('visar vad sidan är till för', () => {
+  render(<App />)
+  expect(screen.getByText('Ett exempel på flödet från issue till main.')).toBeDefined()
+})
