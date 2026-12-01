@@ -7,5 +7,7 @@ export default defineConfig({
   base: '/utvecklingsmetoder-gruppuppgift/',
   test: {
     environment: 'jsdom',
+    // gör att Testing Library städar bort det renderade efter varje test
+    globals: true,
   },
 })
