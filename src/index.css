@@ -10,10 +10,6 @@ main {
   padding: 0 1rem;
 }
 
-body {
-  background-color: magenta;
-}
-
 form {
   display: flex;
   gap: 0.5rem;
