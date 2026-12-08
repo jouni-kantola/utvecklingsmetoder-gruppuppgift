@@ -41,7 +41,7 @@ Skapa ett projekt under fliken *Projects*, koppla det till repot och gör det pu
 
 **Kanban: WIP limits.** Sätt en gräns per kolumn med *Set column limit* i kolumnens meny, åtminstone på *Pågår*. GitHub varnar när gränsen passeras men stoppar inte, så det är gruppens regler för flödet som gör att gränsen hålls. Skriv reglerna i projektkortet.
 
-**Scrum: sprintar.** Lägg till ett fält av typen *Iteration* med två iterationer, en per sprint, med avstämningen som gräns. Gör en vy som filtrerar på den pågående sprinten, så att sprintens backlog syns för sig.
+**Scrum: sprintar.** Lägg till ett fält av typen *Iteration* med två iterationer, en per sprint, med avstämningen som gräns. Gör en vy som filtrerar på den pågående sprinten, så att sprintens backlog syns för sig. Ett exempel finns på [Exempeltavla Scrum](https://github.com/users/jouni-kantola/projects/4), där vyn *Sprint Backlog* visar den pågående sprinten.
 
 **User stories som issues.** Varje story är ett issue som ligger på tavlan. Ordna *Backlog* efter värde genom att dra korten, så att det viktigaste ligger överst. Dela upp storyn i tasks som *sub-issues* eller som en checklista i issuet, och tilldela den som gör jobbet med *Assignees*.
 
